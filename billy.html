@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Tambahan</title>
+    <style>
+        body {
+            transition: background-color 0.4s;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Program Ganti Warna</h2>
+
+    <!-- Tombol ganti warna otomatis -->
+    <button onclick="gantiWarna()">Ganti Warna Otomatis</button>
+
+    <!-- Input pilih warna -->
+    <input type="color" id="colorPicker">
+    <button onclick="pilihWarna()">Gunakan Warna Ini</button>
+
+    <script>
+        // Daftar warna untuk otomatis
+        const warnaList = ["red", "blue", "green", "purple", "orange", "yellow"];
+        let index = 0;
+
+        // Fungsi ganti warna otomatis
+        function gantiWarna() {
+            document.body.style.backgroundColor = warnaList[index];
+            index = (index + 1) % warnaList.length;
+        }
+
+        // Fungsi menggunakan warna yang dipilih user
+        function pilihWarna() {
+            let warna = document.getElementById("colorPicker").value;
+            document.body.style.backgroundColor = warna;
+        }
+    </script>
+
+</body>
+</html>
